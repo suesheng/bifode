@@ -1,0 +1,87 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Hero from '../../components/Hero.astro';
+
+const groups = [
+  {
+    title: 'Knowledge and context',
+    items: [
+      { name: 'Federal Agency for Civic Education (bpb)', href: 'https://www.bpb.de', text: 'Dossiers, background texts and teaching materials on antisemitism and civic education (mostly in German).' },
+      { name: 'Amadeu Antonio Foundation', href: 'https://www.amadeu-antonio-stiftung.de', text: 'Publications and guides against right-wing extremism, racism and antisemitism (mostly in German).' },
+    ],
+  },
+  {
+    title: 'Reporting incidents and supporting those affected',
+    items: [
+      { name: 'RIAS — antisemitism reporting centre', href: 'https://report-antisemitism.de', text: 'Report antisemitic incidents; information on counselling for those affected.' },
+    ],
+  },
+  {
+    title: 'Jewish life in Germany',
+    items: [
+      { name: 'Central Council of Jews in Germany', href: 'https://www.zentralratderjuden.de', text: 'Information on Jewish life, communities and current topics.' },
+    ],
+  },
+];
+---
+
+<MainLayout
+  lang="en"
+  title="Materials against antisemitism"
+  description="Selected materials, information centres and reporting channels against antisemitism — publicly accessible."
+>
+  <Hero
+    lang="en"
+    centered={false}
+    title="Materials against antisemitism"
+    subtitle="A selection of reliable, freely accessible sources for schools, teachers and anyone interested."
+  />
+
+  <section class="container mat-section">
+    <h2>Why this page</h2>
+    <p class="mat-lead">
+      Recognising and putting antisemitism into context requires reliable knowledge. Disseminating materials for educational work is
+      part of our non-profit purpose (§ 3 of our <a href="/satzung">articles of association</a>, in German). This page
+      collects freely accessible sources from other organisations that we find helpful for schools, teachers and anyone interested:
+      for professional context, for reporting incidents and for learning about Jewish life in Germany.
+    </p>
+    <h2>How to use these sources</h2>
+    <ul class="mat-list">
+      <li><strong>Teachers</strong> find background texts and teaching materials for preparation.</li>
+      <li><strong>People affected and witnesses</strong> find a place to report incidents.</li>
+      <li><strong>Anyone interested</strong> can learn about Jewish life and current topics.</li>
+    </ul>
+    <p class="mat-lead">
+      These are offers of other organisations. You can find our own workshops under <a href="/en/workshops">Workshops</a>;
+      for questions write to us via the <a href="/en/contact">contact page</a>.
+    </p>
+    {
+      groups.map((g) => (
+        <div class="mat-group">
+          <h2>{g.title}</h2>
+          <div class="card-grid">
+            {g.items.map((i) => (
+              <a class="card mat-card" href={i.href} target="_blank" rel="noopener noreferrer">
+                <h3>{i.name}</h3>
+                <p>{i.text}</p>
+                <span class="mat-more">Visit website →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+    <p class="mat-note">External links open in a new tab. The respective operators are responsible for their content.</p>
+  </section>
+</MainLayout>
+
+<style>
+  .mat-section { padding-bottom: 3rem; max-width: 960px; }
+  .mat-lead, .mat-list li { color: #475569; line-height: 1.8; max-width: 720px; }
+  .mat-group h2 { margin-top: 2rem; color: #111827; font-size: 1.5rem; }
+  .mat-card { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; }
+  .mat-card h3 { margin: 0; font-size: 1.1rem; color: #111827; }
+  .mat-card p { margin: 0; color: #64748b; line-height: 1.55; flex: 1; }
+  .mat-more { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+  .mat-note { margin-top: 2rem; font-size: 0.85rem; color: #64748b; }
+</style>

@@ -25,4 +25,4 @@ Ziel ist nicht allein der Austausch, sondern der Aufbau tragfähiger Beziehungen
 - **Kooperationspartner:** BiFoDe e.V.
 - **Orte:** Düsseldorf, Neuss, Wuppertal
 - **Geplanter Zeitraum:** 01.01.2027 – 31.12.2028
-- **Stand:** in Planung; die Durchführung hängt von der Förderung ab
+- **Stand:** in Planung; die Entscheidung über die Förderung steht noch aus

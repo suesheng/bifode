@@ -8,6 +8,29 @@ import Hero from '../components/Hero.astro';
 
   <section class="container">
     <div class="section-header">
+      <h2>Unser Auftrag</h2>
+    </div>
+    <p class="lead">
+      BiFoDe e.V. ist ein gemeinnütziger Verein und eine Migrantenselbstorganisation in Nordrhein-Westfalen. Nach unserer
+      <a href="/satzung">Satzung</a> fördern wir Erziehung und Bildung, Toleranz und Völkerverständigung sowie das demokratische
+      Staatswesen. Wir entwickeln niedrigschwellige, lebensweltnahe und mehrsprachige Bildungsangebote, die demokratische
+      Kompetenzen stärken.
+    </p>
+    <h3>Für wen wir arbeiten</h3>
+    <ul class="lead-list">
+      <li>Kinder, Jugendliche, Familien und Erwachsene</li>
+      <li>Schulen, Kitas, Jugendhilfe, Hochschulen und weitere zivilgesellschaftliche Partner</li>
+    </ul>
+    <h3>Wie wir arbeiten</h3>
+    <ul class="lead-list">
+      <li>Bildungsformate und Workshops für Schulen — <a href="/workshops">kostenlos, jetzt anfragen</a></li>
+      <li>Erläuterung und Aufklärung zu Antisemitismus, auch mit <a href="/materialien">frei zugänglichen Materialien</a></li>
+      <li>Zusammenarbeit mit Partnern — <a href="/kooperation">Kooperation anfragen</a></li>
+    </ul>
+  </section>
+
+  <section class="container">
+    <div class="section-header">
       <h2>Bildung & Prävention</h2>
     </div>
     <p class="lead">Wir entwickeln und realisieren Bildungsformate für Schulen und Bildungseinrichtungen. Ziel ist es, Antisemitismus einzuordnen, Vorurteile sichtbar zu machen und Medienkompetenz zu stärken.</p>
@@ -152,6 +175,7 @@ import Hero from '../components/Hero.astro';
 </MainLayout>
 
 <style>
+  .lead-list { color: #475569; line-height: 1.8; max-width: 720px; padding-left: 1.25rem; }
   .hero {
     padding: 4rem 0 2.5rem;
     background: #f8fafc;

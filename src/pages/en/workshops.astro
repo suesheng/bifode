@@ -1,0 +1,89 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Hero from '../../components/Hero.astro';
+---
+
+<MainLayout
+  lang="en"
+  title="Workshops and reports"
+  description="Free workshops by BiFoDe e.V. on prejudice, media literacy and antisemitism prevention for schools and educational institutions in North Rhine-Westphalia."
+>
+  <Hero
+    lang="en"
+    centered={false}
+    title="Workshops and reports"
+    subtitle="Our workshops are free of charge. They are developed together with schools and partners and strengthen democratic attitudes and media literacy."
+  />
+
+  <section class="container ws-section">
+    <h2>Goals</h2>
+    <p>
+      Our workshops help participants recognise prejudice, put antisemitic narratives in everyday life into context,
+      examine media content critically and strengthen democratic attitudes at school.
+    </p>
+  </section>
+
+  <section class="container ws-section">
+    <h2>Who they are for</h2>
+    <ul class="ws-list">
+      <li>Students in lower and upper secondary school</li>
+      <li>Teachers and educational staff</li>
+      <li>Schools, educational institutions and partner organisations in North Rhine-Westphalia</li>
+    </ul>
+  </section>
+
+  <section class="container ws-section">
+    <h2>Topics and formats</h2>
+    <ul class="ws-list">
+      <li><strong>Workshops for schools</strong> — conversations about prejudice and about putting antisemitic narratives into context.</li>
+      <li><strong>Project days and modules</strong> — modular formats adaptable to grade level and group size.</li>
+      <li><strong>Media literacy</strong> — checking sources, recognising disinformation and online hate.</li>
+      <li><strong>Teacher training</strong> — professional background and classroom materials.</li>
+    </ul>
+    <p>Further information: <a href="/en/materials">Materials against antisemitism</a>.</p>
+  </section>
+
+  <section class="container ws-section">
+    <h2>Report: Living democracy at school</h2>
+    <p class="ws-meta">Report of 15 April 2026</p>
+    <p>
+      At a comprehensive school in North Rhine-Westphalia we held a full-day workshop. It focused on conversations about
+      prejudice, media literacy and how to put antisemitic narratives in everyday life into context.
+    </p>
+    <h3>Lessons from practice</h3>
+    <ul class="ws-list">
+      <li>Students want open spaces for discussion without pressure to be assessed.</li>
+      <li>Teachers need clear materials and reliable professional guidance.</li>
+      <li>Small groups allow a deeper engagement with the topic.</li>
+    </ul>
+    <p>To protect participants we name neither places nor institutions and publish no photos.</p>
+  </section>
+
+  <section class="container ws-section ws-request" id="request">
+    <h2>Request a workshop</h2>
+    <p>
+      <strong>Participation is free of charge.</strong> We offer the workshops as part of our non-profit purpose: promoting
+      education and upbringing, tolerance and international understanding, and the democratic state (§ 3 of our
+      <a href="/satzung">articles of association</a>, in German). BiFoDe e.V. pursues no commercial interests of its own with them.
+    </p>
+    <p>
+      Please write to us via the <a href="/en/contact">contact page</a>: for whom you would like the workshop
+      (group, grade), which topic interests you and in what period it should take place. We agree on format and date together with you.
+    </p>
+    <p><a class="button" href="/en/contact">Request a workshop</a></p>
+  </section>
+
+  <section class="container ws-section">
+    <h2>More</h2>
+    <p>Cooperation with partners: <a href="/en/cooperation">Cooperation</a>.</p>
+  </section>
+</MainLayout>
+
+<style>
+  .ws-section { padding-top: 1.5rem; padding-bottom: 1rem; max-width: 820px; }
+  .ws-section h2 { color: #111827; }
+  .ws-section p, .ws-list li { color: #334155; line-height: 1.75; }
+  .ws-list { padding-left: 1.25rem; }
+  .ws-meta { color: #64748b; font-size: 0.9rem; margin: 0 0 0.75rem; }
+  .ws-request { background: #f1f5f9; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+</style>

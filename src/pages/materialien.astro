@@ -52,9 +52,22 @@ const groups = [
   />
 
   <section class="container mat-section">
+    <h2>Wozu diese Seite</h2>
     <p class="mat-lead">
-      Wir verweisen hier auf Angebote anderer Organisationen. Für Fragen zu unseren eigenen Bildungsformaten für Schulen
-      schreiben Sie uns über die <a href="/kontakt">Kontaktseite</a>.
+      Antisemitismus zu erkennen und einzuordnen setzt verlässliches Wissen voraus. Zu unserem satzungsgemäßen Zweck
+      gehört die Verbreitung von Materialien für Bildungsarbeit (§ 3 der <a href="/satzung">Satzung</a>). Diese Seite
+      bündelt frei zugängliche Quellen anderer Organisationen, die wir für Schulen, Lehrkräfte und Interessierte
+      für hilfreich halten: zur fachlichen Einordnung, zum Melden von Vorfällen und zum Kennenlernen jüdischen Lebens in Deutschland.
+    </p>
+    <h2>So können Sie die Quellen nutzen</h2>
+    <ul class="mat-list">
+      <li><strong>Lehrkräfte</strong> finden Hintergrundtexte und Unterrichtsmaterialien zur Vorbereitung.</li>
+      <li><strong>Betroffene und Zeuginnen und Zeugen</strong> finden eine Stelle, bei der sie Vorfälle melden können.</li>
+      <li><strong>Interessierte</strong> können sich über jüdisches Leben und aktuelle Themen informieren.</li>
+    </ul>
+    <p class="mat-lead">
+      Wir verweisen hier auf Angebote anderer Organisationen. Unsere eigenen Workshops finden Sie unter
+      <a href="/workshops">Workshops</a>; bei Fragen schreiben Sie uns über die <a href="/kontakt">Kontaktseite</a>.
     </p>
     {
       groups.map((g) => (
@@ -78,6 +91,7 @@ const groups = [
 
 <style>
   .mat-section { padding-bottom: 3rem; max-width: 960px; }
+  .mat-list li { color: #334155; line-height: 1.75; }
   .mat-lead { color: #475569; line-height: 1.8; max-width: 720px; }
   .mat-group h2 { margin-top: 2rem; color: #111827; font-size: 1.5rem; }
   .mat-card { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; }
