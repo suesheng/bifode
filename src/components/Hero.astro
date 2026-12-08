@@ -34,7 +34,8 @@ const heroBg = await getImage({
     {centered && (
       <>
         <div class="hero-actions">
-          <a href={isEn ? '/en/cooperation' : '/kooperation'} class="button secondary">{isEn ? 'Request a partnership' : 'Kooperation anfragen'}</a>
+          <a href={isEn ? '/en/membership' : '/mitglied-werden'} class="button">{isEn ? 'Become a member' : 'Mitglied werden'}</a>
+          <a href={isEn ? '/en/donate' : '/spenden'} class="button secondary">{isEn ? 'Donate' : 'Spenden'}</a>
         </div>
 
         {resolvedTertiaryLinks.length > 0 && (

@@ -4,7 +4,7 @@
 
 ## § 1 Geltungsbereich
 
-Diese Entgeltordnung gilt für die kostenpflichtigen Bildungsangebote des Vereins. Die Angebote stehen allen Interessierten offen, unabhängig von einer Mitgliedschaft.
+Diese Entgeltordnung gilt für die kostenpflichtigen Bildungsangebote des Vereins. Die Angebote stehen allen Interessierten offen, unabhängig von einer Mitgliedschaft. Die Entgelte dienen ausschließlich der Finanzierung der satzungsgemäßen, gemeinnützigen Bildungsarbeit des Vereins.
 
 ## § 2 Ulpan Ivrit (Hebräischkurs)
 

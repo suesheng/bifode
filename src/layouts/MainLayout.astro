@@ -89,6 +89,8 @@ const navStructure: NavEntry[] = isEn
         kind: 'group',
         label: 'Angebote',
         items: [
+          { href: '/workshops', label: 'Workshops' },
+          { href: '/materialien', label: 'Materialien' },
           { href: '/projekte/ulpan-next', label: 'Ulpan Ivrit' },
           { href: '/moodle', label: 'Moodle' }
         ]
@@ -123,6 +125,10 @@ const footerBrandText = isEn
   ? 'Education forum for democracy and diversity in NRW. Education, prevention, and exchange for a democratic society.'
   : 'Bildungsforum für Demokratie und Vielfalt NRW. Bildung, Prävention und Austausch für eine demokratische Gesellschaft.';
 
+const footerRegister = isEn
+  ? 'Registered non-profit association (eingetragener gemeinnütziger Verein), VR 31702, Amtsgericht Wuppertal'
+  : 'Eingetragener gemeinnütziger Verein, VR 31702, Amtsgericht Wuppertal';
+
 const footerOrganisation: FooterLink[] = isEn
   ? [
       { href: '/en/about', label: 'About' },
@@ -143,6 +149,8 @@ const footerOffers: FooterLink[] = isEn
     ]
   : [
       { href: '/projekte', label: 'Projekte' },
+      { href: '/workshops', label: 'Workshops' },
+      { href: '/materialien', label: 'Materialien' },
       { href: '/projekte/ulpan-next', label: 'Ulpan Ivrit' },
       { href: '/moodle', label: 'Moodle' }
     ];
@@ -180,8 +188,6 @@ const footerLegalLinks: FooterLink[] = isEn
       { href: '/impressum', label: 'Impressum' },
       { href: '/satzung', label: 'Satzung' },
       { href: '/datenschutz', label: 'Datenschutz' },
-      { href: '/teilnahmebedingungen', label: 'Teilnahmebedingungen' },
-      { href: '/widerruf', label: 'Widerrufsbelehrung' },
       { href: '/cookie-richtlinien', label: 'Cookies' }
     ];
 
@@ -369,6 +375,7 @@ const orgJsonLd = JSON.stringify({
                                                         <img src="/logos/logo-dark.svg" alt="BiFoDe Logo" width="1866" height="666" loading="lazy" />
                                                 </a>
                                                 <p class="footer-brand-text">{footerBrandText}</p>
+                                                <p class="footer-brand-text footer-vr">{footerRegister}</p>
                                         </div>
 
                                         <div class="footer-columns">

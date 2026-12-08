@@ -5,7 +5,13 @@ import Hero from '../components/Hero.astro';
 import TrustSection from '../components/TrustSection.astro';
 import StatsBar from '../components/StatsBar.astro';
 import CommunityChannels from '../components/CommunityChannels.astro';
-import { MOODLE_INFO_PATH, ULPAN_LANDING_PATH } from '../lib/communityLinks';
+import { getCollection } from 'astro:content';
+import { ULPAN_LANDING_PATH } from '../lib/communityLinks';
+
+const latestNews = (await getCollection('aktuelles'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 2);
 
 const orgHomeJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -39,8 +45,10 @@ const orgHomeJsonLd = JSON.stringify({
     title="Bildung stärken. Vorurteilen entgegentreten. Demokratie leben."
     subtitle="Bildungsforum für Demokratie und Vielfalt NRW e.V. setzt Bildungs- und Präventionsformate in Nordrhein-Westfalen um."
     tertiaryLinks={[
+      { href: '/workshops', label: 'Workshops →' },
+      { href: '/materialien', label: 'Materialien →' },
+      { href: '/aktuelles', label: 'Aktuelles →' },
       { href: ULPAN_LANDING_PATH, label: 'Ulpan Ivrit →' },
-      { href: MOODLE_INFO_PATH, label: 'Moodle →' },
     ]}
   />
 
@@ -62,6 +70,7 @@ const orgHomeJsonLd = JSON.stringify({
       Wir stärken Bildung und gesellschaftlichen Zusammenhalt in NRW. Wir bieten klare Formate für Schulen,
       Kommunen und zivilgesellschaftliche Partner mit einer eindeutigen Haltung gegen Antisemitismus.
     </p>
+    <p class="vr-line">Eingetragener gemeinnütziger Verein, VR 31702, Amtsgericht Wuppertal</p>
     <p class="section-cta-wrap">
       <a class="btn-outline" href="/ueber-uns">Mehr über uns →</a>
     </p>
@@ -148,6 +157,26 @@ const orgHomeJsonLd = JSON.stringify({
 
   <section class="container">
     <div class="section-header">
+      <h2>Aktuelles</h2>
+    </div>
+    <div class="card-grid">
+      {
+        latestNews.map((e) => (
+          <a class="card feature-card" href={`/aktuelles/${e.id}`} style="text-decoration:none;color:inherit">
+            <h3>{e.data.title}</h3>
+            <p>{e.data.description}</p>
+            <span class="btn-outline">Weiterlesen →</span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="section-cta-wrap">
+      <a class="btn-outline" href="/aktuelles">Alle Beiträge →</a>
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="section-header">
       <h2>Projekte</h2>
     </div>
     <p class="lead">
@@ -161,6 +190,7 @@ const orgHomeJsonLd = JSON.stringify({
 </MainLayout>
 
 <style>
+  .vr-line { margin: 0.75rem 0 0; font-weight: 600; color: #163b63; }
   .section-header h2 {
     font-size: 2rem;
     margin-bottom: 1rem;
