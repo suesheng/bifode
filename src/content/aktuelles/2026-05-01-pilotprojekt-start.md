@@ -14,4 +14,4 @@ BiFoDe e.V. startet das **Pilotprojekt NRW**: In enger Abstimmung mit Schulen un
 - Modulare Workshopformate für die Sekundarstufe I und II
 - Begleitung und Auswertung für eine nachhaltige Weiterentwicklung der Formate
 
-Schulen, die am Pilotprojekt teilnehmen möchten, können uns über die [Kontaktseite](/kontakt) oder [Angebote für Schulen](/fuer-schulen) erreichen.
+Schulen, die am Pilotprojekt teilnehmen möchten, können uns über die [Kontaktseite](/kontakt) erreichen.
