@@ -20,6 +20,8 @@ const ROUTES: Record<string, RouteDef> = {
   '/en/our-work': { labelDe: 'Unsere Arbeit', labelEn: 'Our Work' },
   '/kooperation': { labelDe: 'Kooperation', labelEn: 'Cooperation' },
   '/en/cooperation': { labelDe: 'Kooperation', labelEn: 'Cooperation' },
+  '/en/workshops': { labelDe: 'Workshops', labelEn: 'Workshops' },
+  '/en/materials': { labelDe: 'Materialien', labelEn: 'Materials' },
   '/workshops': { labelDe: 'Workshops', labelEn: 'Workshops' },
   '/materialien': { labelDe: 'Materialien', labelEn: 'Materials' },
   '/aktuelles': { labelDe: 'Aktuelles', labelEn: 'News' },

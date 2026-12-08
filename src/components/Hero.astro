@@ -69,11 +69,11 @@ const heroBg = await getImage({
   .hero {
     position: relative;
     overflow: hidden;
-    background: #f3f8ff;
+    background: #14487a;
   }
 
   .hero-centered {
-    text-align: center;
+    text-align: left;
     padding: 100px 0 80px;
   }
 
@@ -92,6 +92,14 @@ const heroBg = await getImage({
     background-repeat: no-repeat;
   }
 
+  /* keep white text readable over the illustration */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 28, 52, 0.5) 0%, rgba(9, 28, 52, 0.3) 50%, rgba(9, 28, 52, 0) 85%);
+  }
+
   .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -104,18 +112,27 @@ const heroBg = await getImage({
   }
 
   .hero-centered .hero-content {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
+  }
+
+  .hero-centered h1,
+  .hero-centered .hero-subtitle {
+    max-width: 640px;
   }
 
   .hero-page .hero-content {
     max-width: 700px;
   }
 
+  .hero-page .hero-subtitle {
+    max-width: 520px;
+  }
+
   .hero h1 {
     font-size: clamp(2.25rem, 5vw, 3.5rem);
     font-weight: 800;
-    color: #0b1e35;
+    color: #ffffff;
     margin-bottom: 1.5rem;
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -123,7 +140,7 @@ const heroBg = await getImage({
 
   .hero-subtitle {
     font-size: 1.2rem;
-    color: #1f3148;
+    color: #e8f2ff;
     margin-bottom: 2rem;
     line-height: 1.6;
     max-width: 64ch;
@@ -132,7 +149,7 @@ const heroBg = await getImage({
 
   .hero-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 1.5rem;
@@ -141,8 +158,8 @@ const heroBg = await getImage({
   .button {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    background: var(--cta-grad);
-    color: #ffffff;
+    background: #ffffff;
+    color: #0f2e50;
     text-decoration: none;
     font-weight: 600;
     border-radius: var(--radius-sm);
@@ -151,22 +168,22 @@ const heroBg = await getImage({
   }
 
   .button:hover {
-    background: var(--cta-grad-hover);
+    background: #e8f2ff;
     transform: translateY(-2px);
     box-shadow: var(--cta-shadow-hover);
   }
 
   .button.secondary {
-    background: rgba(255, 255, 255, 0.82);
-    color: #12365e;
-    border: 1px solid #89a6cc;
-    box-shadow: 0 8px 20px rgba(15, 46, 80, 0.1);
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: none;
   }
 
   .button.secondary:hover {
-    background: var(--primary);
+    background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    box-shadow: 0 14px 30px rgba(15, 46, 80, 0.25);
+    box-shadow: none;
   }
 
   .hero-tertiary {
@@ -175,27 +192,33 @@ const heroBg = await getImage({
   }
 
   .hero-tertiary-link {
-    color: #163b63;
+    color: #ffffff;
     font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid rgba(22, 59, 99, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   }
 
   .hero-tertiary-link:hover {
-    color: #0f2e50;
-    border-bottom-color: #0f2e50;
+    color: #e8f2ff;
+    border-bottom-color: #e8f2ff;
   }
 
   .hero-tertiary-sep {
-    color: #64748b;
+    color: #cbd5e1;
     font-weight: 400;
   }
 
   .hero-trust {
     font-size: 0.9rem;
-    color: #334155;
+    color: #e2e8f0;
     margin: 0;
     font-weight: 500;
+  }
+
+  @media (max-width: 800px) {
+    .hero-bg::after {
+      background: rgba(9, 28, 52, 0.5);
+    }
   }
 
   @media (max-width: 600px) {
@@ -209,7 +232,7 @@ const heroBg = await getImage({
 
     .hero-actions {
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
     }
 
     .button {

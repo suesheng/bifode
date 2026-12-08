@@ -5,23 +5,40 @@ import Hero from '../components/Hero.astro';
 
 <MainLayout
   title="Workshops und Rückblicke"
-  description="Workshops von BiFoDe e.V. zu Vorurteilen, Medienkompetenz und Antisemitismusprävention — Formate und Rückblicke aus der Praxis."
+  description="Kostenlose Workshops von BiFoDe e.V. zu Vorurteilen, Medienkompetenz und Antisemitismusprävention für Schulen und Bildungseinrichtungen in NRW."
 >
   <Hero
     centered={false}
     title="Workshops und Rückblicke"
-    subtitle="Unsere Bildungsformate entstehen im Austausch mit Schulen und Partnern — hier finden Sie die Formate und Berichte aus der Praxis."
+    subtitle="Unsere Workshops sind kostenlos. Sie entstehen im Austausch mit Schulen und Partnern und stärken demokratische Haltung und Medienkompetenz."
   />
 
   <section class="container ws-section">
-    <h2>Unsere Formate</h2>
+    <h2>Ziele</h2>
+    <p>
+      Unsere Workshops helfen dabei, Vorurteile sichtbar zu machen, antisemitische Narrative im Alltag einzuordnen,
+      Medieninhalte kritisch zu prüfen und eine demokratische Haltung im Schulalltag zu stärken.
+    </p>
+  </section>
+
+  <section class="container ws-section">
+    <h2>Für wen</h2>
+    <ul class="ws-list">
+      <li>Schülerinnen und Schüler der Sekundarstufe I und II</li>
+      <li>Lehrkräfte und pädagogische Fachkräfte</li>
+      <li>Schulen, Bildungseinrichtungen und Partnerorganisationen in Nordrhein-Westfalen</li>
+    </ul>
+  </section>
+
+  <section class="container ws-section">
+    <h2>Themen und Formate</h2>
     <ul class="ws-list">
       <li><strong>Workshops für Schulen</strong> — Gespräche über Vorurteile und die Einordnung antisemitischer Narrative im Alltag.</li>
-      <li><strong>Projekttage und Module</strong> — modulare Formate für die Sekundarstufe I und II.</li>
+      <li><strong>Projekttage und Module</strong> — modulare Formate, die sich an Klassenstufe und Gruppengröße anpassen lassen.</li>
       <li><strong>Medienkompetenz</strong> — Quellen prüfen, Desinformation und Hass im Netz erkennen.</li>
       <li><strong>Lehrerfortbildungen</strong> — fachliche Einordnung und Materialien für den Unterricht.</li>
     </ul>
-    <p>Alle Angebote für Schulen sind kostenfrei anfragbar über unsere <a href="/kontakt">Kontaktseite</a>.</p>
+    <p>Begleitende Informationen finden Sie unter <a href="/materialien">Materialien gegen Antisemitismus</a>.</p>
   </section>
 
   <section class="container ws-section">
@@ -37,12 +54,30 @@ import Hero from '../components/Hero.astro';
       <li>Lehrkräfte brauchen klare Materialien und eine verlässliche fachliche Einordnung.</li>
       <li>Kleine Gruppenformate ermöglichen eine tiefergehende Auseinandersetzung.</li>
     </ul>
-    <p><a href="/aktuelles/2026-04-15-workshop-bericht">Den vollständigen Bericht lesen →</a></p>
+    <p>
+      Zum Schutz der Teilnehmenden nennen wir weder Orte noch Namen von Einrichtungen und veröffentlichen keine Fotos.
+      <a href="/aktuelles/2026-04-15-workshop-bericht">Den vollständigen Bericht lesen →</a>
+    </p>
+  </section>
+
+  <section class="container ws-section ws-request" id="anfragen">
+    <h2>Workshop anfragen</h2>
+    <p>
+      <strong>Die Teilnahme ist kostenlos.</strong> Wir bieten die Workshops im Rahmen unseres gemeinnützigen Vereinszwecks an:
+      der Förderung von Erziehung und Bildung, von Toleranz und Völkerverständigung und des demokratischen Staatswesens
+      (§ 3 der <a href="/satzung">Satzung</a>). BiFoDe e.V. verfolgt damit keine wirtschaftlichen Eigeninteressen.
+    </p>
+    <p>
+      Schreiben Sie uns über die <a href="/kontakt">Kontaktseite</a> kurz, für wen Sie den Workshop wünschen
+      (Gruppe, Klassenstufe), welches Thema Sie interessiert und in welchem Zeitraum er stattfinden soll. Format und Termin
+      stimmen wir gemeinsam mit Ihnen ab.
+    </p>
+    <p><a class="button" href="/kontakt">Workshop anfragen</a></p>
   </section>
 
   <section class="container ws-section">
-    <h2>Weitere Berichte folgen</h2>
-    <p>Neue Rückblicke veröffentlichen wir unter <a href="/aktuelles">Aktuelles</a>. Zum Austausch mit Schulen und Partnern: <a href="/kooperation">Kooperation anfragen</a>.</p>
+    <h2>Weitere Berichte</h2>
+    <p>Neue Rückblicke veröffentlichen wir unter <a href="/aktuelles">Aktuelles</a>. Zusammenarbeit mit Partnern: <a href="/kooperation">Kooperation</a>.</p>
   </section>
 </MainLayout>
 
@@ -52,4 +87,5 @@ import Hero from '../components/Hero.astro';
   .ws-section p, .ws-list li { color: #334155; line-height: 1.75; }
   .ws-list { padding-left: 1.25rem; }
   .ws-meta { color: #64748b; font-size: 0.9rem; margin: 0 0 0.75rem; }
+  .ws-request { background: #f1f5f9; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
 </style>
