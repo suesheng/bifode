@@ -1,4 +1,45 @@
 ---
-import { ULPAN_LANDING_PATH } from '../lib/communityLinks';
-return Astro.redirect(ULPAN_LANDING_PATH, 307);
+import { getCollection } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+
+export const prerender = true;
+
+const entries = (await getCollection('aktuelles'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 ---
+
+<MainLayout title="Aktuelles" description="Neuigkeiten, Berichte und Rückblicke von BiFoDe e.V.">
+  <Hero
+    centered={false}
+    title="Aktuelles"
+    subtitle="Neuigkeiten, Berichte und Rückblicke aus unserer Bildungsarbeit."
+  />
+  <section class="container news-list">
+    {entries.length === 0 && <p>Derzeit gibt es keine Beiträge.</p>}
+    <div class="card-grid">
+      {
+        entries.map((e) => (
+          <a class="card news-card" href={`/aktuelles/${e.id}`}>
+            <time datetime={e.data.pubDate.toISOString()}>{fmt(e.data.pubDate)}</time>
+            <h3>{e.data.title}</h3>
+            <p>{e.data.description}</p>
+            <span class="news-more">Weiterlesen →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .news-list { padding-bottom: 3rem; }
+  .news-card { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; }
+  .news-card time { font-size: 0.85rem; color: #64748b; }
+  .news-card h3 { margin: 0; font-size: 1.2rem; color: #111827; }
+  .news-card p { margin: 0; color: #64748b; line-height: 1.55; flex: 1; }
+  .news-more { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+  .news-card:hover { border-color: var(--accent); }
+</style>

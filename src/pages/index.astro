@@ -5,26 +5,31 @@ import Hero from '../components/Hero.astro';
 import TrustSection from '../components/TrustSection.astro';
 import StatsBar from '../components/StatsBar.astro';
 import CommunityChannels from '../components/CommunityChannels.astro';
-import { MOODLE_INFO_PATH, ULPAN_LANDING_PATH } from '../lib/communityLinks';
-import { PILOT_LANDING_PATH } from '../lib/projectCards';
+import { getCollection } from 'astro:content';
+import { ULPAN_LANDING_PATH } from '../lib/communityLinks';
+
+const latestNews = (await getCollection('aktuelles'))
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 2);
 
 const orgHomeJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'BiFoDe e.V. — Startseite',
-  url: 'https://www.bifode.org/',
+  url: 'https://bifode.org/',
   description:
     'BiFoDe e.V. entwickelt Bildungs- und Präventionsformate für Schulen und Partner in NRW.',
   isPartOf: {
     '@type': 'WebSite',
     name: 'BiFoDe e.V.',
-    url: 'https://www.bifode.org/',
+    url: 'https://bifode.org/',
   },
   about: {
     '@type': 'Organization',
     name: 'BiFoDe e.V.',
     alternateName: 'Bildungsforum für Demokratie und Vielfalt NRW e.V.',
-    url: 'https://www.bifode.org/',
+    url: 'https://bifode.org/',
   },
 });
 ---
@@ -40,8 +45,10 @@ const orgHomeJsonLd = JSON.stringify({
     title="Bildung stärken. Vorurteilen entgegentreten. Demokratie leben."
     subtitle="Bildungsforum für Demokratie und Vielfalt NRW e.V. setzt Bildungs- und Präventionsformate in Nordrhein-Westfalen um."
     tertiaryLinks={[
+      { href: '/workshops', label: 'Workshops →' },
+      { href: '/materialien', label: 'Materialien →' },
+      { href: '/aktuelles', label: 'Aktuelles →' },
       { href: ULPAN_LANDING_PATH, label: 'Ulpan Ivrit →' },
-      { href: MOODLE_INFO_PATH, label: 'Moodle →' },
     ]}
   />
 
@@ -63,6 +70,7 @@ const orgHomeJsonLd = JSON.stringify({
       Wir stärken Bildung und gesellschaftlichen Zusammenhalt in NRW. Wir bieten klare Formate für Schulen,
       Kommunen und zivilgesellschaftliche Partner mit einer eindeutigen Haltung gegen Antisemitismus.
     </p>
+    <p class="vr-line">Eingetragener gemeinnütziger Verein, VR 31702, Amtsgericht Wuppertal</p>
     <p class="section-cta-wrap">
       <a class="btn-outline" href="/ueber-uns">Mehr über uns →</a>
     </p>
@@ -121,17 +129,6 @@ const orgHomeJsonLd = JSON.stringify({
       <div class="card feature-card">
         <div class="card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
-            <path d="M3 10.5 12 5l9 5.5-9 5.5z" />
-            <path d="M7 12.5V16a5 3 0 0 0 10 0v-3.5" />
-          </svg>
-        </div>
-        <h3>Schulen</h3>
-        <p>Programme für Lehrkräfte und Schulen, die demokratisches Lernen und Respekt fördern.</p>
-        <a href="/fuer-schulen" class="btn-outline">Workshop anfragen →</a>
-      </div>
-      <div class="card feature-card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
             <path d="M8 14a3 3 0 1 1 0-6c1.2 0 2.2.7 2.7 1.7A3 3 0 1 1 13 14c-.9 0-1.6-.3-2.2-.8A3 3 0 0 1 8 14Z" />
             <path d="M4.5 19a3.5 3.5 0 0 1 6.5-1.8A3.5 3.5 0 0 1 17.5 19" />
           </svg>
@@ -160,19 +157,40 @@ const orgHomeJsonLd = JSON.stringify({
 
   <section class="container">
     <div class="section-header">
-      <h2>Pilotprojekt NRW</h2>
+      <h2>Aktuelles</h2>
+    </div>
+    <div class="card-grid">
+      {
+        latestNews.map((e) => (
+          <a class="card feature-card" href={`/aktuelles/${e.id}`} style="text-decoration:none;color:inherit">
+            <h3>{e.data.title}</h3>
+            <p>{e.data.description}</p>
+            <span class="btn-outline">Weiterlesen →</span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="section-cta-wrap">
+      <a class="btn-outline" href="/aktuelles">Alle Beiträge →</a>
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="section-header">
+      <h2>Projekte</h2>
     </div>
     <p class="lead">
       Im NRW-weiten Pilotprojekt führen wir Bildungsformate durch, die Praxisfragen aufnehmen und in engem Austausch
       mit Schulen und Partnern weitergeführt werden.
     </p>
     <p class="pilot-cta-wrap">
-      <a href={PILOT_LANDING_PATH} class="btn-outline">Zum Pilotprojekt →</a>
+      <a href="/projekte" class="btn-outline">Alle Projekte →</a>
     </p>
   </section>
 </MainLayout>
 
 <style>
+  .vr-line { margin: 0.75rem 0 0; font-weight: 600; color: #163b63; }
   .section-header h2 {
     font-size: 2rem;
     margin-bottom: 1rem;

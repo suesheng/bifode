@@ -5,7 +5,6 @@ import TrustSection from '../../components/TrustSection.astro';
 import StatsBar from '../../components/StatsBar.astro';
 import CommunityChannels from '../../components/CommunityChannels.astro';
 import { MOODLE_INFO_PATH, ULPAN_LANDING_PATH_EN } from '../../lib/communityLinks';
-import { PILOT_LANDING_PATH } from '../../lib/projectCards';
 ---
 
 <MainLayout lang="en" title="Home" description="BiFoDe e.V. develops education and prevention programmes for schools and partners in North Rhine-Westphalia.">
@@ -36,6 +35,7 @@ import { PILOT_LANDING_PATH } from '../../lib/projectCards';
       <h2>Who we are</h2>
     </div>
     <p class="lead">We strengthen education and social cohesion in North Rhine-Westphalia (NRW). We provide practical programmes for schools, municipalities, and civil society partners with a clear stance against antisemitism.</p>
+    <p class="vr-line">Registered non-profit association (eingetragener gemeinnütziger Verein), VR 31702, Amtsgericht Wuppertal</p>
     <p class="section-cta-wrap">
       <a class="btn-outline" href="/en/about">More about us →</a>
     </p>
@@ -80,14 +80,6 @@ import { PILOT_LANDING_PATH } from '../../lib/projectCards';
     <div class="card-grid">
       <div class="card feature-card">
         <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 5l9 5.5-9 5.5z" /><path d="M7 12.5V16a5 3 0 0 0 10 0v-3.5" /></svg>
-        </div>
-        <h3>Schools</h3>
-        <p>Programmes for teachers and schools that promote democratic learning and mutual respect.</p>
-        <a href="/en/schools" class="btn-outline">Request a workshop →</a>
-      </div>
-      <div class="card feature-card">
-        <div class="card-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 14a3 3 0 1 1 0-6c1.2 0 2.2.7 2.7 1.7A3 3 0 1 1 13 14c-.9 0-1.6-.3-2.2-.8A3 3 0 0 1 8 14Z" /><path d="M4.5 19a3.5 3.5 0 0 1 6.5-1.8A3.5 3.5 0 0 1 17.5 19" /></svg>
         </div>
         <h3>Partners &amp; NGOs</h3>
@@ -109,18 +101,19 @@ import { PILOT_LANDING_PATH } from '../../lib/projectCards';
 
   <section class="container">
     <div class="section-header">
-      <h2>NRW pilot project</h2>
+      <h2>Projects</h2>
     </div>
     <p class="lead">
-      In our statewide pilot project, we run education programmes shaped by practical questions and developed in close exchange with schools and partners.
+      Ulpan Ivrit, the dialogue between Muslim and Jewish women, and further education projects — with schools, communities and partners in North Rhine-Westphalia.
     </p>
     <p class="pilot-cta-wrap">
-      <a href={PILOT_LANDING_PATH} class="btn-outline">View NRW pilot project →</a>
+      <a href="/en/projects" class="btn-outline">All projects →</a>
     </p>
   </section>
 </MainLayout>
 
 <style>
+  .vr-line { margin: 0.75rem 0 0; font-weight: 600; color: #163b63; }
   .section-header h2 { font-size: 2rem; margin-bottom: 1rem; color: #111827; }
   .lead { max-width: 720px; color: #475569; line-height: 1.85; margin-top: 0.5rem; }
   .section-cta-wrap,

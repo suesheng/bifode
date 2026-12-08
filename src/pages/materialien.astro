@@ -1,0 +1,88 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+
+const groups = [
+  {
+    title: 'Wissen und Einordnung',
+    items: [
+      {
+        name: 'Bundeszentrale für politische Bildung (bpb)',
+        href: 'https://www.bpb.de',
+        text: 'Dossiers, Hintergrundtexte und Unterrichtsmaterialien zu Antisemitismus und politischer Bildung.',
+      },
+      {
+        name: 'Amadeu Antonio Stiftung',
+        href: 'https://www.amadeu-antonio-stiftung.de',
+        text: 'Publikationen und Handreichungen gegen Rechtsextremismus, Rassismus und Antisemitismus.',
+      },
+    ],
+  },
+  {
+    title: 'Vorfälle melden und Betroffene unterstützen',
+    items: [
+      {
+        name: 'RIAS — Meldestelle Antisemitismus',
+        href: 'https://report-antisemitism.de',
+        text: 'Antisemitische Vorfälle melden; Informationen zu Beratungsangeboten für Betroffene.',
+      },
+    ],
+  },
+  {
+    title: 'Jüdisches Leben in Deutschland',
+    items: [
+      {
+        name: 'Zentralrat der Juden in Deutschland',
+        href: 'https://www.zentralratderjuden.de',
+        text: 'Informationen zu jüdischem Leben, Gemeinden und aktuellen Themen.',
+      },
+    ],
+  },
+];
+---
+
+<MainLayout
+  title="Materialien gegen Antisemitismus"
+  description="Ausgewählte Materialien, Informationsstellen und Meldewege gegen Antisemitismus — kostenfrei und öffentlich zugänglich."
+>
+  <Hero
+    centered={false}
+    title="Materialien gegen Antisemitismus"
+    subtitle="Eine Auswahl verlässlicher, frei zugänglicher Quellen für Schulen, Lehrkräfte und Interessierte."
+  />
+
+  <section class="container mat-section">
+    <p class="mat-lead">
+      Wir verweisen hier auf Angebote anderer Organisationen. Für Fragen zu unseren eigenen Bildungsformaten für Schulen
+      schreiben Sie uns über die <a href="/kontakt">Kontaktseite</a>.
+    </p>
+    {
+      groups.map((g) => (
+        <div class="mat-group">
+          <h2>{g.title}</h2>
+          <div class="card-grid">
+            {g.items.map((i) => (
+              <a class="card mat-card" href={i.href} target="_blank" rel="noopener noreferrer">
+                <h3>{i.name}</h3>
+                <p>{i.text}</p>
+                <span class="mat-more">Zur Webseite →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+    <p class="mat-note">Externe Links öffnen in einem neuen Tab. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p>
+  </section>
+</MainLayout>
+
+<style>
+  .mat-section { padding-bottom: 3rem; max-width: 960px; }
+  .mat-lead { color: #475569; line-height: 1.8; max-width: 720px; }
+  .mat-group h2 { margin-top: 2rem; color: #111827; font-size: 1.5rem; }
+  .mat-card { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; }
+  .mat-card h3 { margin: 0; font-size: 1.1rem; color: #111827; }
+  .mat-card p { margin: 0; color: #64748b; line-height: 1.55; flex: 1; }
+  .mat-more { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+  .mat-note { margin-top: 2rem; font-size: 0.85rem; color: #64748b; }
+</style>
