@@ -1,5 +1,3 @@
-export const PILOT_LANDING_PATH = '/projekte/pilotprojekt-nrw';
-
 export type ProjectCardStatus = 'active' | 'soon';
 
 export type ProjectCard = {
@@ -15,14 +13,14 @@ export type ProjectCard = {
 /** Cards on /projekte and /en/projects (order = display order). */
 export const PROJECT_CARDS: ProjectCard[] = [
   {
-    id: 'pilotprojekt-nrw',
-    titleDe: 'Pilotprojekt NRW',
-    titleEn: 'NRW Pilot Project',
+    id: 'dialog-frauen',
+    titleDe: 'Dialog zwischen muslimischen und jüdischen Frauen',
+    titleEn: 'Dialogue between Muslim and Jewish women',
     descriptionDe:
-      'Modulare Formate zu Antisemitismusprävention, Medienkompetenz und demokratischem Zusammenhalt — in Zusammenarbeit mit Schulen.',
+      'Zweijähriges Begegnungsprojekt „Mütter als Brückenbauerinnen“ gegen Antisemitismus und antimuslimische Ressentiments — in Düsseldorf, Neuss und Wuppertal.',
     descriptionEn:
-      'Modular programmes on antisemitism prevention, media literacy, and democratic cohesion — developed with schools.',
-    href: PILOT_LANDING_PATH,
+      'Two-year encounter project “Mothers as Bridge Builders” countering antisemitism and anti-Muslim prejudice — in Düsseldorf, Neuss and Wuppertal.',
+    href: '/projekte/dialog-muslimische-juedische-frauen',
     status: 'active',
   },
   {
@@ -35,6 +33,28 @@ export const PROJECT_CARDS: ProjectCard[] = [
       'Educational project for modern Hebrew — courses, community, and Moodle learning platform for members.',
     href: '/projekte/ulpan-next',
     status: 'active',
+  },
+  {
+    id: 'hebrew-level-0',
+    titleDe: 'Hebrew Level 0',
+    titleEn: 'Hebrew Level 0',
+    descriptionDe:
+      'Zweisprachiger Vorbereitungskurs (Deutsch/Russisch) für Erwachsene ohne Hebräischkenntnisse: Buchstaben, Lesen, Schreiben und erste Dialoge — in Vorbereitung.',
+    descriptionEn:
+      'Bilingual (German/Russian) preparatory course for adults with no Hebrew: letters, reading, writing and first dialogues — in preparation.',
+    href: '#',
+    status: 'soon',
+  },
+  {
+    id: 'antisemitismus-online',
+    titleDe: 'antisemitismus.online',
+    titleEn: 'antisemitismus.online',
+    descriptionDe:
+      'Plattform zur Dokumentation und Analyse antisemitischer Vorfälle in Deutschland, zunächst für Nordrhein-Westfalen — im Aufbau.',
+    descriptionEn:
+      'Platform for documenting and analysing antisemitic incidents in Germany, starting with North Rhine-Westphalia — under development.',
+    href: '#',
+    status: 'soon',
   },
   {
     id: 'digitale-module',

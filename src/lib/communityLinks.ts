@@ -34,7 +34,7 @@ export function membershipApplyPath(lang: 'de' | 'en' = 'de'): string {
 }
 
 /** Moodle learning platform for Ulpan Ivrit members (separate subdomain). */
-export const MOODLE_ULPAN_URL = 'https://ulpan.bifode.org/';
+export const MOODLE_ULPAN_URL = 'https://online.ulpan-ivrit.de/';
 
 export const MOODLE_INFO_PATH = '/moodle';
 

@@ -25,7 +25,7 @@ const ROUTES: Record<string, RouteDef> = {
   '/schulen': { labelDe: 'Schulen', labelEn: 'Schools' },
   '/projekte': { labelDe: 'Projekte', labelEn: 'Projects' },
   '/en/projects': { labelDe: 'Projekte', labelEn: 'Projects' },
-  '/projekte/pilotprojekt-nrw': { labelDe: 'Pilotprojekt NRW', labelEn: 'NRW pilot project' },
+  '/projekte/dialog-muslimische-juedische-frauen': { labelDe: 'Dialog muslimischer und jüdischer Frauen', labelEn: 'Dialogue of Muslim and Jewish women' },
   '/projekte/ulpan-next': { labelDe: 'Ulpan Ivrit', labelEn: 'Ulpan Ivrit' },
   '/en/projects/ulpan-next': { labelDe: 'Ulpan Ivrit', labelEn: 'Ulpan Ivrit' },
   '/en/ulpan': { labelDe: 'Ulpan Ivrit', labelEn: 'Ulpan Ivrit' },

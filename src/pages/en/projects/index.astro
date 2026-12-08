@@ -2,14 +2,13 @@
 import MainLayout from '../../../layouts/MainLayout.astro';
 import Hero from '../../../components/Hero.astro';
 import { PROJECT_CARDS } from '../../../lib/projectCards';
-import { PILOT_LANDING_PATH } from '../../../lib/projectCards';
 import { ULPAN_LANDING_PATH_EN } from '../../../lib/communityLinks';
 ---
 
 <MainLayout
   lang="en"
   title="Projects"
-  description="NRW pilot project, Ulpan Ivrit, and further education programmes by BiFoDe e.V."
+  description="Ulpan Ivrit, the dialogue between Muslim and Jewish women, and further education programmes by BiFoDe e.V."
 >
   <Hero
     lang="en"
@@ -29,9 +28,7 @@ import { ULPAN_LANDING_PATH_EN } from '../../../lib/communityLinks';
           const href =
             project.id === 'ulpan-next'
               ? ULPAN_LANDING_PATH_EN
-              : project.id === 'pilotprojekt-nrw'
-                ? PILOT_LANDING_PATH
-                : project.href;
+              : project.href;
 
           return project.status === 'soon' ? (
             <article class="card project-card project-card--soon">

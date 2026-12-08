@@ -6,7 +6,6 @@ import TrustSection from '../components/TrustSection.astro';
 import StatsBar from '../components/StatsBar.astro';
 import CommunityChannels from '../components/CommunityChannels.astro';
 import { MOODLE_INFO_PATH, ULPAN_LANDING_PATH } from '../lib/communityLinks';
-import { PILOT_LANDING_PATH } from '../lib/projectCards';
 
 const orgHomeJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -160,14 +159,14 @@ const orgHomeJsonLd = JSON.stringify({
 
   <section class="container">
     <div class="section-header">
-      <h2>Pilotprojekt NRW</h2>
+      <h2>Projekte</h2>
     </div>
     <p class="lead">
       Im NRW-weiten Pilotprojekt führen wir Bildungsformate durch, die Praxisfragen aufnehmen und in engem Austausch
       mit Schulen und Partnern weitergeführt werden.
     </p>
     <p class="pilot-cta-wrap">
-      <a href={PILOT_LANDING_PATH} class="btn-outline">Zum Pilotprojekt →</a>
+      <a href="/projekte" class="btn-outline">Alle Projekte →</a>
     </p>
   </section>
 </MainLayout>
